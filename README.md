@@ -1,5 +1,7 @@
 # Hotfix
 
+**[Play it in your browser](https://hotfix-game.vercel.app/)**, free and with no sign-up.
+
 ![The first page: a motorway at dusk, where the lights of failing orders are red](docs/landing.jpg)
 
 A game about finding out why an app broke. You are the engineer on call for PizzaNow, a made-up pizza company. Orders are failing, money is draining away, and you have to find the cause, fix it and make sure it stays fixed.
@@ -39,6 +41,16 @@ There are 3 marks: it stayed fixed, you named the right cause and proved it firs
 
 Each level has one alarm and three possible causes. The game picks one, so answers cannot simply be copied.
 
+| | Intern | Junior | Engineer |
+|---|---|---|---|
+| **Backend** | Checkout is timing out | Everything is slow | Payments are failing |
+| **Frontend** | Customers see a white page | People tap and nothing happens | Customers can't pay, yet all is green |
+| **Database** | The database is at its limit | Orders can't be saved | Paid orders are disappearing |
+| **DevOps** | The servers keep restarting | Most orders fail, some go through | It fixes itself, then breaks again |
+
+<details>
+<summary>Show the causes (spoilers: play first!)</summary>
+
 **Backend**
 
 | Level | The alarm | Possible causes |
@@ -70,6 +82,8 @@ Each level has one alarm and three possible causes. The game picks one, so answe
 | 1 Intern | The servers keep restarting | Memory leak, disks full of logs, health check that is too strict |
 | 2 Junior | Most orders fail, some go through | Expired certificate, changed password that some servers never read, release stopped halfway with a missing setting |
 | 3 Engineer | It fixes itself, then breaks again | Autoscaler that removes servers too early, nightly job running every 5 minutes, data centre that keeps dropping out |
+
+</details>
 
 **Mix** has no outages of its own. Each call is one of the 12 outages of that rank, new ones first, and not from the same team twice in a row.
 
