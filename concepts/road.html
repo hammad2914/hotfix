@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Hotfix, opening</title>
+    <style>
+      * { box-sizing: border-box; margin: 0; }
+      body { background: #07090e; color: #f4f1ea; font: 400 1rem/1.5 Barlow, sans-serif; -webkit-font-smoothing: antialiased; }
+      button { border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+      :focus-visible { outline: 2px solid #ffd9a0; outline-offset: 4px; }
+      .open { position: relative; height: 100vh; min-height: 40rem; overflow: hidden; }
+      canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgb(6 9 15 / 0.82), rgb(6 9 15 / 0.5) 32%, transparent 62%), linear-gradient(transparent 74%, rgb(6 9 15 / 0.88) 97%); }
+      header, .words, .live { position: absolute; left: clamp(1.25rem, 4.6vw, 5rem); right: clamp(1.25rem, 4.6vw, 5rem); }
+      header { top: 1.9rem; display: flex; align-items: center; gap: 2.4rem; font-size: 1rem; font-weight: 500; }
+      header b { margin-right: auto; font-size: 1.375rem; font-weight: 600; letter-spacing: -0.02em; }
+      header button { opacity: 0.82; transition: opacity 0.2s; }
+      header button:hover { opacity: 1; }
+      .words { top: 50%; transform: translateY(-50%); }
+      h1 { font-size: clamp(3rem, 6.5vw, 6.9rem); font-weight: 500; line-height: 0.92; letter-spacing: -0.045em; }
+      h1 span { display: block; }
+      .words p { max-width: 29rem; margin: 1.9rem 0 2.4rem; font-size: clamp(1.0625rem, 1.35vw, 1.3125rem); line-height: 1.5; color: rgb(244 241 234 / 0.82); }
+      .act { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
+      .play { border-radius: 99px; background: #f4f1ea; padding: 1rem 1.9rem; color: #0b0e14; font-size: 1.125rem; font-weight: 600; transition: background 0.25s, box-shadow 0.25s; }
+      .play:hover { background: #ffd9a0; box-shadow: 0 0 50px rgb(255 180 100 / 0.45); }
+      .more { border-bottom: 1px solid rgb(244 241 234 / 0.45); padding: 0.2rem 0; font-size: 1.0625rem; font-weight: 500; transition: border-color 0.2s; }
+      .more:hover { border-color: #f4f1ea; }
+      .live { bottom: 1.9rem; display: flex; justify-content: flex-end; gap: 2.5rem; font-size: 0.9375rem; color: rgb(244 241 234 / 0.75); font-variant-numeric: tabular-nums; }
+      .live b { margin-left: 0.4rem; font-size: 1.125rem; font-weight: 600; color: #f4f1ea; }
+      .live .bad { color: #ff8a78; }
+      @media (max-width: 760px) {
+        header button:not(:last-child) { display: none; }
+        .words { top: 6.25rem; transform: none; }
+        h1 { font-size: min(12.2vw, 4.5rem); line-height: 0.98; }
+        .words p { margin: 1.3rem 0 1.6rem; }
+        .shade { background: linear-gradient(rgb(6 9 15 / 0.72), rgb(6 9 15 / 0.45) 48%, transparent 66%, rgb(6 9 15 / 0.75)); }
+        .live { justify-content: space-between; gap: 1rem; font-size: 0.875rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="open">
+      <canvas id="place"></canvas>
+      <canvas id="lights"></canvas>
+      <div class="shade"></div>
+      <header><b>Hotfix</b><button>How it works</button><button>What can break</button><button>All levels</button></header>
+      <div class="words">
+        <h1><span>An app just broke.</span><span>Find out why.</span></h1>
+        <p>A free browser game for developers. You are the engineer on duty: find the clues, fix the app, and prove what went wrong.</p>
+        <div class="act"><button class="play">Play the first level</button><button class="more">See how it works</button></div>
+      </div>
+      <div class="live"><span>Orders failing<b class="bad" id="failing"></b></span><span>Money lost<b id="lost"></b></span></div>
+    </section>
+    <script type="module" src="./road.ts"></script>
+  </body>
+</html>
