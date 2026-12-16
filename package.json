@@ -4,7 +4,7 @@
   "private": true,
   "description": "A game about finding out why a running app broke, played on a real simulation of that app.",
   "type": "module",
-  "license": "MIT",
+  "license": "SEE LICENSE IN LICENSE",
   "author": "Hammad Ali",
   "scripts": {
     "dev": "vite --port 5050 --strictPort",

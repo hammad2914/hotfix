@@ -1,5 +1,7 @@
 # Hotfix
 
+![The first page: a motorway at dusk, where the lights of failing orders are red](docs/landing.jpg)
+
 A game about finding out why an app broke. You are the engineer on call for PizzaNow, a made-up pizza company. Orders are failing, money is draining away, and you have to find the cause, fix it and make sure it stays fixed.
 
 There are four paths, **Backend**, **Frontend**, **Database** and **DevOps**, with 3 levels each and 36 different outages. The fifth, **Mix**, takes its calls from all of them and does not say whose problem it is until the end.
@@ -14,6 +16,8 @@ npm run build
 ```
 
 ## How a game works
+
+![The game: the broken app as a lit city, with graphs and possible fixes below it](docs/game.jpg)
 
 1. The alarm rings. You see the app as evening traffic: orders are lights, and the failed ones turn back red.
 2. You open graphs, logs and recent changes. Each one costs a few minutes of game time. They lie under each other on one clock, so you can see what went wrong first.
@@ -95,3 +99,7 @@ So the right and wrong fixes are not a list of answers either. Restarting a leak
 4. List the fixes that really solve it in `tests/outages.test.ts`.
 
 The tests then check that the alarm is clearly on, that the right fixes hold for 30 minutes, and that nothing else does. While tuning, `PROBE=frontend npx vitest run tests/probe.test.ts` writes `probe.txt`, a report of what every fix does.
+
+## Licence
+
+All rights reserved. You may read the code and run it yourself, but ask before using it for anything else. See [LICENSE](LICENSE).
